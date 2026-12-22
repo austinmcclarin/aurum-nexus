@@ -1,0 +1,26 @@
+frontend:
+  extra_module_url:
+    - /local/aurum/home.js?v=6
+  themes:
+    Aurum:
+      primary-color: "#c4a267"
+      primary-background-color: "#000000"
+      app-header-background-color: "#090909"
+      app-header-text-color: "#e2c794"
+      primary-text-color: "#f1eee7"
+      card-background-color: "#151515"
+      secondary-text-color: "#d2ccc0"
+lovelace:
+  dashboards:
+    aurum-nexus:
+      mode: yaml
+      title: Aurum Nexus
+      icon: mdi:creation-outline
+      show_in_sidebar: true
+      filename: dashboards/aurum.yaml
+    aurum-echo:
+      mode: yaml
+      title: Aurum Echo
+      icon: mdi:tablet-dashboard
+      show_in_sidebar: true
+      filename: dashboards/echo.yaml

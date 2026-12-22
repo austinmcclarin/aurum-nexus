@@ -1,0 +1,23 @@
+/* Meridian mounts beside the React root, never inside the managed tree.
+   Only activate after the custom.js view is ready. Keep the rem scale
+   identical to the approved design despite Homepage's font preferences. */
+:root { --aurum-css-version: 65 }
+html:has(body > #aurum-nexus[data-release="6.5"]) {
+  font-size: clamp(12.5px, min(.9vw, 1.6vh), 27px) !important;
+  overflow: hidden;
+}
+body:has(> #aurum-nexus[data-release="6.5"]) > #__next { visibility: hidden !important; pointer-events:none }
+body > #aurum-nexus[data-release="6.5"] {
+  display:block;
+  position:fixed;
+  inset:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  z-index:2147483000;
+}
+@media (max-width:1080px), (max-aspect-ratio:6/5) {
+  html:has(body > #aurum-nexus[data-release="6.5"]) { font-size:clamp(13px,1.55vw,16px) !important }
+}
+@media (max-width:375px) {
+  html:has(body > #aurum-nexus[data-release="6.5"]) { font-size:12px !important }
+}

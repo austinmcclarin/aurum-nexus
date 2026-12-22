@@ -1,0 +1,137 @@
+:host{display:block;background:#000;color:#f1eee7;container-type:inline-size;--gold:#c4a267;--rule:#aa916580;--dim:#d2ccc0;--primary-text-color:#f1eee7}
+*{box-sizing:border-box}
+main{min-height:calc(100dvh - var(--header-height,56px));display:grid;position:relative;isolation:isolate;overflow:hidden;
+grid-template-areas:"lights orb weather" "controls orb echo" "nav nav nav" "footer footer footer";
+grid-template-columns:24% 1fr 24%;grid-template-rows:1fr 1fr auto auto;align-items:center;
+padding:clamp(16px,4vh,48px) 3.2% 15px;gap:clamp(15px,3vh,32px) 0;font:clamp(13px,1.2cqw,16px)/1.45 "IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button{min-height:32px;transition:color .18s}
+button:hover,button:focus-visible{color:#ffda92}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled,input:disabled{opacity:.5;cursor:default}
+.orb{grid-area:orb;display:grid;place-items:center;height:100%;position:relative;min-height:300px}
+video{position:absolute;width:178%;height:100%;object-fit:contain;pointer-events:none;z-index:-1}
+.clock{display:grid;place-items:center;text-shadow:0 2px 12px black;text-transform:uppercase;letter-spacing:.15em;gap:5px}
+.clock:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse closest-side,#000d,transparent 76%);z-index:-1}
+time{font-size:min(5cqw,9vh);letter-spacing:-.06em;line-height:1.2;font-weight:300}
+.brand{color:#e7c481;letter-spacing:.28em;font-weight:bold;font-size:clamp(12px,1.3cqw,18px)}
+.date{font-size:.91em;color:var(--dim)}
+.lighting{grid-area:lights}.controls{grid-area:controls}.weather{grid-area:weather}.echo{grid-area:echo}
+section{min-width:0;z-index:1}
+h2{margin:0 0 12px;border-bottom:1px solid var(--rule);padding-bottom:7px;font-size:1.06em;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.16em}
+.lamps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lamp{text-align:center;min-width:0}
+.dial{display:grid;place-items:center;width:100%;max-width:min(19vh,145px);margin:auto;position:relative}
+.dial svg{width:100%;fill:none;stroke:var(--rule)}
+.dial span{position:absolute;font-size:1.4em}
+.trace{stroke:#edc77d;stroke-width:3;stroke-linecap:round;transition:stroke-dasharray .25s}
+.details{display:block;width:100%;font-size:.88em;color:var(--dim);white-space:nowrap}
+input{width:100%;height:28px;appearance:none;margin:0;display:block;--track:linear-gradient(to right,var(--gold) var(--fill),#423929 var(--fill))}
+input::-webkit-slider-runnable-track{height:4px;background:var(--track)}
+input::-moz-range-track{height:4px;background:var(--track)}
+input::-webkit-slider-thumb{appearance:none;background:#ffda92;width:12px;height:12px;border-radius:50%;margin-top:-4px}
+input::-moz-range-thumb{background:#ffda92;width:12px;height:12px;border:0;border-radius:50%}
+input:last-child[aria-label="White temperature"]{--track:linear-gradient(90deg,#edb151,#f5ebd9,#b0ccf6)}
+.lamp input{width:82%;margin:auto}
+.row,label,.battery{display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--dim);min-height:34px}
+.row span,.row button,output,b{color:#f1eee7}
+label{margin-top:6px;min-height:24px;font-size:.95em}
+.power{display:flex;align-items:center;gap:6px}
+.power[aria-pressed=true] ha-icon,.battery ha-icon,.conditions ha-icon{color:var(--gold)}
+.conditions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:clamp(70px,13vh,130px);--mdc-icon-size:clamp(32px,4cqw,70px);text-transform:capitalize}
+.conditions strong{font-weight:400;font-size:clamp(23px,3cqw,48px);letter-spacing:-.06em}
+.conditions span,#status{text-transform:capitalize}
+#charger{text-transform:uppercase}
+.battery{width:100%;min-height:48px;justify-content:start;gap:8px}
+.battery b{margin-left:auto;font-size:1.45em;font-weight:400}
+.meter{height:9px;background:linear-gradient(to right,var(--gold) var(--fill),#423929 var(--fill));mask:repeating-linear-gradient(90deg,black 0 calc(5% - 3px),transparent calc(5% - 3px) 5%);margin:8px 0 17px}
+nav,footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px clamp(12px,3cqw,56px);letter-spacing:.09em}
+nav{grid-area:nav}
+nav button,footer button{text-transform:uppercase;letter-spacing:inherit}
+nav button{padding:4px 2px;border-bottom:1px solid transparent}
+nav button:hover{border-color:var(--gold)}
+em{font-style:normal;color:var(--gold)}
+footer{grid-area:footer;border-top:1px solid var(--rule);padding-top:9px;color:var(--dim);text-transform:uppercase;font-size:.8em;justify-content:space-between}
+#health:before{content:"";display:inline-block;border-radius:50%;background:#dab470;width:7px;height:7px;margin-right:9px}
+[role=alert]:not(:empty){position:absolute;bottom:50px;background:#3b1813;padding:12px;left:10%;right:10%}
+@container (max-width:850px){
+main{grid-template-columns:1fr 1fr;grid-template-areas:"orb orb" "lights weather" "controls echo" "nav nav" "footer footer";gap:20px 5%;grid-template-rows:auto;padding-top:10px}
+.orb{height:clamp(240px,50cqw,340px);min-height:0}
+video{width:110%}time{font-size:clamp(32px,7cqw,48px)}
+footer{justify-content:center}.dial{max-width:112px}
+}
+@container (max-width:510px){
+main{grid-template-columns:100%;grid-template-areas:"orb" "lights" "controls" "nav" "weather" "echo" "footer";padding:10px 6% 16px;font-size:14px}
+video{width:132%}.conditions{justify-content:space-between}nav{gap:4px 18px}
+}
+@media (max-height:680px){
+  @container (min-width:851px){
+    main{font-size:13px;padding-block:10px 6px;gap:8px 0}
+    h2{margin-bottom:5px;padding-bottom:4px}
+    .dial{max-width:min(16vh,105px)}
+    label,.row,.battery{min-height:23px;margin:0}
+    input{height:22px}
+    footer{padding-top:2px}
+    .conditions{min-height:85px}
+    .meter{margin-bottom:10px}
+    .orb{min-height:250px}
+  }
+}
+
+/* Short landscape touch display. Keep all primary actions on one screen. */
+main.compact {
+  height:calc(100vh - var(--header-height,56px));
+  height:calc(100dvh - var(--header-height,56px));
+  min-height:290px;
+  grid-template-columns:39% 1fr;
+  grid-template-rows:minmax(130px,1fr) auto auto;
+  grid-template-areas:"orb lights" "weather controls" "nav nav";
+  gap:5px 3%;
+  padding:6px 3% 12px;
+  font-size:clamp(14px,2cqw,19px);
+}
+.compact :is(footer,.echo,h2,.weather .row,.controls label,.controls input,.lamp input){display:none}
+.compact .orb{height:100%;min-height:0;isolation:isolate}
+.compact video{width:180%;height:100%}
+.compact .clock{gap:3px}
+.compact time{font-size:clamp(25px,min(5cqw,9vh),65px)}
+.compact .brand,.compact .date{font-size:.8em;letter-spacing:.11em}
+.compact .weather{justify-self:center}
+.compact .conditions{min-height:50px;gap:7px;--mdc-icon-size:30px}
+.compact .conditions strong{font-size:1.38em}
+.compact .conditions span{font-size:.92em}
+.compact .lamps{gap:5%}
+.compact .dial{max-width:min(100%,38vh,240px);min-height:48px}
+.compact .dial span{font-size:clamp(22px,3.6cqw,40px)}
+.compact .details{font-size:1em;min-height:44px;margin-top:-6px}
+.compact .controls .row{flex-direction:row-reverse;min-height:48px;border-top:1px solid var(--rule)}
+.compact .power{min-width:54%;min-height:48px;gap:10px}
+.compact nav{display:grid;grid-template-columns:repeat(5,1fr);gap:1%;letter-spacing:.035em}
+.compact nav button{min-height:clamp(48px,13vh,74px);border:1px solid var(--rule);border-radius:6px;background:#16130f;color:#efd6a8;text-transform:none;font-size:1.07em}
+.compact nav button:active,.compact .dial:active{background:#47371c}
+.compact nav button:last-child{background:#231b0e}
+.compact nav em{display:none}
+.compact button{touch-action:manipulation}
+@media (max-height:390px){
+  .compact .dial{max-width:min(30vh,100%)}
+  .compact .details{margin-top:-10px}
+  .compact .date{display:none}
+}
+@container (max-width:570px){
+  .compact .conditions span{display:none}
+  .compact .details{font-size:.9em}
+  .compact nav button{font-size:.92em}
+}
+@container (max-width:420px){
+  main.compact{height:auto;grid-template-columns:100%;grid-template-areas:"orb" "weather" "lights" "controls" "nav";grid-template-rows:200px auto auto auto auto}
+  .compact .dial{max-width:115px}
+  .compact nav{grid-template-columns:repeat(3,1fr);gap:5px}
+}
+
+main.compact.kiosk {--header-height:0px}
+#chrome {
+  position:absolute; z-index:2; top:0; right:0;
+  width:48px; height:48px; color:var(--gold);
+  --mdc-icon-size:24px;
+}
+#chrome:hover, #chrome:focus-visible { color:#fff; outline-offset:-4px }

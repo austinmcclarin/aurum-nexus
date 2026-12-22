@@ -1,0 +1,18 @@
+title: Aurum Echo
+views:
+  - title: Echo Show
+    path: home
+    theme: Aurum
+    type: panel
+    cards:
+      - type: custom:aurum-home
+        compact: true
+        kiosk: true
+        lamps:
+          - light.example_a
+          - light.example_b
+        light_group: light.example_group
+        weather: weather.example
+        battery: sensor.example_charge
+        status: sensor.example_state
+        charger: sensor.example_source

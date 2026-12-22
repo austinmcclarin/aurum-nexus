@@ -1,0 +1,39 @@
+name: aurum-example
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.12.2
+    restart: "no"
+    networks: [default]
+    environment:
+      TZ: UTC
+    volumes:
+      - ./runtime:/config
+      - ./example.yaml:/config/configuration.yaml:ro
+      - ../dashboards:/config/dashboards:ro
+      - ../www:/config/www:ro
+      - ./custom_components:/config/custom_components:ro
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8123/', timeout=5)"]
+      interval: 30s
+      timeout: 8s
+      start_period: 60s
+      retries: 3
+  preview:
+    image: ghcr.io/home-assistant/home-assistant:2026.12.2
+    entrypoint: ["python3", "-B", "/relay.py"]
+    volumes:
+      - ./relay.py:/relay.py:ro
+    restart: "no"
+    read_only: true
+    user: "65534:65534"
+    cap_drop: [ALL]
+    networks: [preview, default]
+    ports:
+      - "127.0.0.1:18124:8123"
+    depends_on:
+      homeassistant:
+        condition: service_healthy
+networks:
+  preview: {}
+  default:
+    internal: true
