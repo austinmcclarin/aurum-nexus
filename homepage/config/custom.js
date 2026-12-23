@@ -726,8 +726,9 @@ function storage(now) {
     const value=i?pbs:nas?.value;
     const used=value?.usedBytes,total=value?.totalBytes;
     const percent=count(used) && count(total) && total>0 ? 100*used/total : NaN;
+    // Allow for rounding to two decimals. A larger difference means the reading is inconsistent.
     const ok=count(used) && Number.isSafeInteger(total) && total>0 && used<=total &&
-      (!i || value.percent===percent);
+      (!i || (Number.isFinite(value.percent) && Math.abs(value.percent-percent)<=.01));
     const unit=ok && total>=2**40?'TiB':'GiB';
     const fmt=n=>(n/(unit==='TiB'?2**40:2**30)).toFixed(2);
     const capacity=ok?fmt(used)+' / '+fmt(total)+' '+unit:dash;
