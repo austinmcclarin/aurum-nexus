@@ -14,6 +14,10 @@ In this example, Demo 3 has a failed health check. The gaps in the CPU graphs me
 
 [How I built the Homepage dashboard](homepage/README.md) · [Development history](homepage/CHANGELOG.md)
 
+## Following cybersecurity news
+
+I added a headline strip to my private Homepage dashboard. I can pause on a story, open the original reporting from the reader or switch to a podcast. The [Aurum News project notes](news/README.md) explain how I handle delayed feeds and set up the morning briefing to run independently of my workstation. The news features run only in my private setup.
+
 ## Controlling lights from my Echo Show 5
 
 ![Compact Home Assistant panel with one simulated lamp on](echo.png)
