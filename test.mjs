@@ -55,14 +55,22 @@ async function openCard(t,options) {
  const box=await slider.boundingBox(), y=box.y+box.height/2;
  // The thumb is 12px wide, so its center can't reach the ends of the track.
  const x=value=>box.x+6+(box.width-12)*value/100;
- return {page,slider,x,y,
+ const cdp=options?.hasTouch&&await page.context().newCDPSession(page);
+ const touch=(type,...values)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:values.map(value=>({x:x(value),y}))});
+ // The card checks for an unsent edit just after pointerup.
+ const settle=()=>page.evaluate(()=>new Promise(done=>setTimeout(done,60)));
+ return {page,slider,touch,
   value:async()=>+await slider.inputValue(),
   sent:()=>page.evaluate(()=>sent),
   reply:()=>page.evaluate(()=>reply()),
   report:state=>page.evaluate(state=>report(state),state),
-  press:async value=>{await page.mouse.move(x(value),y);await page.mouse.down();},
-  drag:value=>page.mouse.move(x(value),y,{steps:4}),
-  release:()=>page.mouse.up()};
+  press:async value=>{
+   if(cdp)return touch('touchStart',value);
+   await page.mouse.move(x(value),y);
+   await page.mouse.down();
+  },
+  drag:value=>cdp?touch('touchMove',value):page.mouse.move(x(value),y,{steps:4}),
+  release:async()=>{await (cdp?touch('touchEnd'):page.mouse.up());await settle();}};
 }
 const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<=2,actual+' is not close to '+expected);
 
@@ -97,13 +105,11 @@ test('a drag that ends where it began still follows Home Assistant',async t=>{
 
 test('a cancelled touch returns to the reported brightness',async t=>{
  const card=await openCard(t,{hasTouch:true});
- const cdp=await card.page.context().newCDPSession(card.page);
- const touch=(type,...values)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:values.map(value=>({x:card.x(value),y:card.y}))});
- await touch('touchStart',50);
- await touch('touchMove',65);
- await touch('touchMove',80);
+ await card.press(50);
+ await card.drag(65);
+ await card.drag(80);
  near(await card.value(),80);
- await touch('touchCancel');
+ await card.touch('touchCancel');
  assert.deepEqual(await card.sent(),[]);
  assert.equal(await card.value(),50);
  await card.report({percent:20});
@@ -125,6 +131,43 @@ test('a reply to the last command leaves a newer drag alone',async t=>{
  assert.equal(sent.length,2);
  near(sent[1][1],30);
 });
+
+for(const [pointer,options] of [['mouse',{}],['touch',{hasTouch:true}]]) {
+ test('a lamp that changes before the first move still gets the chosen value ('+pointer+')',async t=>{
+  const card=await openCard(t,options);
+  await card.press(50);
+  await card.report({percent:20});
+  await card.drag(80);
+  await card.drag(50);
+  await card.release();
+  const sent=await card.sent();
+  assert.equal(sent.length,1);
+  near(sent[0][1],50);
+  near(await card.value(),50);
+ });
+
+ test('tapping the handle during a pending command keeps its value ('+pointer+')',async t=>{
+  const card=await openCard(t,options);
+  await card.press(50);
+  await card.drag(80);
+  await card.release();
+  await card.press(80);
+  await card.release();
+  near(await card.value(),80);
+  assert.equal((await card.sent()).length,1);
+ });
+
+ test('a drag that ends on the newly reported value keeps following the lamp ('+pointer+')',async t=>{
+  const card=await openCard(t,options);
+  await card.press(50);
+  await card.report({percent:20});
+  await card.drag(80);
+  await card.drag(20);
+  await card.release();
+  await card.report({percent:70});
+  assert.equal(await card.value(),70);
+ });
+}
 
 test('repeated arrow keys keep the latest value',async t=>{
  const card=await openCard(t);

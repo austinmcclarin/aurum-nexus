@@ -85,22 +85,23 @@ class AurumHome extends HTMLElement {
     this.ranges = [...root.querySelectorAll("input")];
     this.ranges.forEach((input,i) => {
       // The newest edit holds the thumb until its command finishes or the drag is abandoned.
-      let edits = 0, origin;
+      let edits = 0, sent;
       const release = () => {
         delete input.dataset.drag;
         this.update();
       };
-      input.onpointerdown = () => {origin = input.value};
       // Browsers skip "change" when a drag is cancelled or ends where it began.
-      // Any other pointerup arrives before "change", which still needs the new value.
-      input.onpointerup = () => {if (input.value === origin) release()};
+      // pointerup arrives before "change", so check afterwards whether this edit was sent.
+      input.onpointerup = () => setTimeout(() => {
+        if (input.dataset.drag && input.dataset.drag !== sent) release();
+      });
       input.onpointercancel = release;
       input.oninput = () => {
         input.dataset.drag = ++edits;
         this.paint(i, +input.value);
       };
       input.onchange = async () => {
-        const value = +input.value, edit = input.dataset.drag;
+        const value = +input.value, edit = sent = input.dataset.drag;
         await this.send(i<2 ? this.config.lamps[i] : this.config.light_group, value ? "turn_on" : "turn_off",
           value ? {[i===3 ? "color_temp_kelvin" : "brightness_pct"]:value} : {});
         if (input.dataset.drag === edit) release();
