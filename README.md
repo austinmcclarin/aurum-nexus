@@ -42,6 +42,10 @@ If you already have a Chromium-based browser, set `BROWSER_PATH` to its executab
 
 The test intercepts requests, fixes the clock and writes four PNGs into the repository root. Look for a pass for each view — `homepage`, `nexus`, `echo` and `echo-small`. Failed assertions or page errors stop the run. The demo records requests for Home Assistant dialogs and uses a placeholder for the menu icon. To test with Home Assistant itself, use the [Docker lab](home-assistant/README.md#run-the-docker-lab).
 
+### Run the regression tests
+
+With the same setup, run `node test.mjs`. It checks the lighting sliders, weather icons and backup capacity without changing the screenshots.
+
 ## Project notes
 
 I chose the layouts, reviewed the iterations and tested the dashboards in my homelab. I used OpenAI Codex to help implement the interfaces, write tests and document the work. The version numbers in the changelogs refer to my local builds and test packages.
