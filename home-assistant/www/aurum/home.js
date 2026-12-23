@@ -1,5 +1,7 @@
 const arc = "M25.37 70.63a32 32 0 1 1 45.26 0";
 const presets = {Morning:[80,4000], Focus:[100,5200], Evening:[25,2700], Night:[2,2700]};
+// Home Assistant conditions without a matching mdi:weather-* icon.
+const weatherIcons = {"clear-night":"weather-night", partlycloudy:"weather-partly-cloudy", exceptional:"alert-circle-outline"};
 const ticks = Array.from({length:21}, (_,i) =>
   `<path d="M48 7v${i%5 ? 3 : 6}" transform="rotate(${-135+i*13.5} 48 48)"/>`).join("");
 
@@ -82,16 +84,26 @@ class AurumHome extends HTMLElement {
     });
     this.ranges = [...root.querySelectorAll("input")];
     this.ranges.forEach((input,i) => {
+      // The newest edit holds the thumb until its command finishes or the drag is abandoned.
+      let edits = 0, origin;
+      const release = () => {
+        delete input.dataset.drag;
+        this.update();
+      };
+      input.onpointerdown = () => {origin = input.value};
+      // Browsers skip "change" when a drag is cancelled or ends where it began.
+      // Any other pointerup arrives before "change", which still needs the new value.
+      input.onpointerup = () => {if (input.value === origin) release()};
+      input.onpointercancel = release;
       input.oninput = () => {
-        input.dataset.drag = "true";
+        input.dataset.drag = ++edits;
         this.paint(i, +input.value);
       };
       input.onchange = async () => {
-        const value = +input.value;
+        const value = +input.value, edit = input.dataset.drag;
         await this.send(i<2 ? this.config.lamps[i] : this.config.light_group, value ? "turn_on" : "turn_off",
           value ? {[i===3 ? "color_temp_kelvin" : "brightness_pct"]:value} : {});
-        delete input.dataset.drag;
-        this.update();
+        if (input.dataset.drag === edit) release();
       };
     });
   }
@@ -197,6 +209,7 @@ class AurumHome extends HTMLElement {
     this.ranges.forEach((input,i)=>{
       const entity = get(i<2 ? i : "light_group");
       input.disabled = !ready(entity);
+      if (input.disabled) delete input.dataset.drag;
       if (input.dataset.drag) return;
       const brightness = on(entity) ? Math.max(1,Math.round(entity.attributes.brightness/2.55)||0) : 0;
       this.paint(i,i===3 ? entity?.attributes.color_temp_kelvin || 2700 : brightness);
@@ -214,8 +227,9 @@ class AurumHome extends HTMLElement {
       button.disabled = !ready(group);
     const weather = get("weather"), attrs = weather?.attributes || {};
     this.$(".conditions strong").textContent = ready(weather) ? attrs.temperature+attrs.temperature_unit : "—";
-    this.$(".conditions span").textContent = weather?.state.replaceAll("-"," ") || "Unavailable";
-    this.$(".conditions ha-icon").setAttribute("icon","mdi:weather-"+(weather?.state || "cloudy"));
+    this.$(".conditions span").textContent = weather?.state.replace("partlycloudy","partly cloudy").replaceAll("-"," ") || "Unavailable";
+    this.$(".conditions ha-icon").setAttribute("icon","mdi:"+
+      (!ready(weather) ? "weather-cloudy-alert" : weatherIcons[weather.state] || "weather-"+weather.state));
     this.$("#humidity").textContent = attrs.humidity==null ? "—" : attrs.humidity+"%";
     const battery = get("battery");
     this.$(".battery b").textContent = ready(battery) ? battery.state+"%" : "—";

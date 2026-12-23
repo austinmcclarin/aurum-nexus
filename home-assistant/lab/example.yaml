@@ -14,7 +14,7 @@ light:
     entities: [light.example_a, light.example_b]
 frontend:
   extra_module_url:
-    - /local/aurum/home.js?v=6
+    - /local/aurum/home.js?v=7
   themes:
     Aurum:
       primary-color: "#c4a267"

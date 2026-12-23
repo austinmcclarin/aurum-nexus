@@ -43,7 +43,7 @@ Start with the [offline demo](../README.md). For an isolated Home Assistant test
 
 I used Home Assistant Container 2026.12.2 in an isolated lab with simulated lamps. The production configuration passed validation on Core 2026.12.3. After a restart, the lights took about a minute to reappear. I waited for all seven entities to report before checking the controls. I then rebooted the Echo and confirmed that it opened the dashboard automatically and controlled my lights.
 
-The public browser test checks light commands, preset values, detail requests and menu recovery at both compact sizes. It uses a mock frontend. I still need to map conditions such as `partlycloudy` to readable labels and icons, and I’ll recheck the kiosk selectors when I upgrade the frontend.
+The public browser test checks light commands, preset values, detail requests and menu recovery at both compact sizes. It uses a mock frontend. The [regression tests](../README.md#run-the-regression-tests) cover slider drags, cancelled touches and weather icons. I’ll recheck the kiosk selectors when I upgrade the frontend.
 
 [Development history](CHANGELOG.md)
 
