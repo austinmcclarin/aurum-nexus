@@ -48,4 +48,4 @@ With the same setup, run `node test.mjs`. It checks the lighting sliders, weathe
 
 ## Project notes
 
-I chose the layouts, reviewed the iterations and tested the dashboards in my homelab. I used OpenAI Codex to help implement the interfaces, write tests and document the work. The version numbers in the changelogs refer to my local builds and test packages.
+I chose the layouts, reviewed the iterations and tested the dashboards in my homelab. I used OpenAI Codex to help implement the interfaces, write tests and document the work. Adam Lee fixed the lighting sliders, weather icons and backup capacity check, and added the regression tests, with help from Claude Code. The version numbers in the changelogs refer to my local builds and test packages.
