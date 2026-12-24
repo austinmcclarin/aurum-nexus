@@ -17,6 +17,7 @@
 !/nexus.png
 !/echo.png
 !/echo-small.png
+!/sentinel.png
 node_modules/
 runtime/
 .storage/

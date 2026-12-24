@@ -18,6 +18,14 @@ In this example, Demo 3 has a failed health check. The gaps in the CPU graphs me
 
 I added a headline strip to my private Homepage dashboard. I can pause on a story, open the original reporting from the reader or switch to a podcast. The [Aurum News project notes](news/README.md) explain how I handle delayed feeds and set up the morning briefing to run independently of my workstation. The news features run only in my private setup.
 
+## Watching for security problems
+
+![Aurum Sentinel with four example machines, a Review status and a spike in failed logins](sentinel.png)
+
+I brought Wazuh back to my homelab and wanted one screen that tells me whether something needs my attention. Aurum Sentinel puts a single status in the center, with failed logins, vulnerabilities and live alerts around it. Everything in this demo is made up.
+
+[How I built Aurum Sentinel](sentinel/README.md)
+
 ## Controlling lights from my Echo Show 5
 
 ![Compact Home Assistant panel with one simulated lamp on](echo.png)
@@ -40,7 +48,7 @@ node demo.mjs
 
 If you already have a Chromium-based browser, set `BROWSER_PATH` to its executable and skip the browser download.
 
-The test intercepts requests, fixes the clock and writes four PNGs into the repository root. Look for a pass for each view — `homepage`, `nexus`, `echo` and `echo-small`. Failed assertions or page errors stop the run. The demo records requests for Home Assistant dialogs and uses a placeholder for the menu icon. To test with Home Assistant itself, use the [Docker lab](home-assistant/README.md#run-the-docker-lab).
+The test intercepts requests, fixes the clock and writes four PNGs into the repository root. Look for a pass for each view — `homepage`, `nexus`, `echo` and `echo-small`. Failed assertions or page errors stop the run. The demo records requests for Home Assistant dialogs and uses a placeholder for the menu icon. To test with Home Assistant itself, use the [Docker lab](home-assistant/README.md#run-the-docker-lab). Aurum Sentinel has its own demo. Open `sentinel/index.html` in a browser.
 
 ### Run the regression tests
 
@@ -48,4 +56,4 @@ With the same setup, run `node test.mjs`. It checks the lighting sliders, weathe
 
 ## Project notes
 
-I chose the layouts, reviewed the iterations and tested the dashboards in my homelab. I used OpenAI Codex to help implement the interfaces, write tests and document the work. Adam Lee fixed the lighting sliders, weather icons and backup capacity check, and added the regression tests, with help from Claude Code. The version numbers in the changelogs refer to my local builds and test packages.
+I chose the layouts, reviewed the iterations and tested the dashboards in my homelab. I used OpenAI Codex to help implement the interfaces, write tests and document the work. Adam Lee fixed the lighting sliders, weather icons and backup capacity check, and added the regression tests, with help from Claude Code. I used Claude Code to help build and test Aurum Sentinel. The version numbers in the changelogs refer to my local builds and test packages.

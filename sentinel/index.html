@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurum Sentinel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-host" viewBox="0 0 24 24"><path d="M4 4h16v6H4zM4 14h16v6H4zM7.5 7h.01M7.5 17h.01M12 7h5M12 17h5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="m11.3 11.7 8.2-8.2M16 7l3 3M13.5 9.5l2 2"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.3 7.8 8 9 4.7-1.2 8-4.5 8-9V6zM12 8v5M12 16.5v.01"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-feed" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 4 14 2.5-7h5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M4 12h10M10 8l4 4-4 4"/></symbol>
+</svg>
+<header class="mast">
+  <div class="brand">
+    <svg viewBox="0 0 48 42" aria-hidden="true"><path fill="currentColor" d="M22 0h5L9 42H0zM29 9l19 33H35l-7-14-7 14h-9z"/></svg>
+    <h1>Aurum <span>Sentinel</span></h1>
+    <p class="edition">Wazuh <span>/</span> Homelab</p>
+    <p class="demo" id="demo" hidden>Demo &middot; made-up data</p>
+  </div>
+  <div class="tools">
+    <p class="fresh" id="fresh" role="status">Connecting</p>
+    <time><span id="date"></span><b id="clock"></b></time>
+    <button id="motion" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion"><svg class="icon"><use href="#i-pause"/></svg></button>
+    <button id="full" type="button" aria-label="Full screen" title="Full screen"><svg class="icon"><use href="#i-full"/></svg></button>
+    <button id="out" type="button" aria-label="Sign out" title="Sign out"><svg class="icon"><use href="#i-out"/></svg></button>
+  </div>
+  <div class="horizon" aria-hidden="true"><span></span></div>
+</header>
+<main>
+  <section class="instrument" id="fleet" aria-labelledby="fleet-h">
+    <h2 id="fleet-h"><svg class="icon"><use href="#i-host"/></svg>Machines<small>Alerts / 24 h</small></h2>
+    <div class="body rows" id="fleet-body"></div>
+  </section>
+  <section id="sky" aria-labelledby="state">
+    <div class="orb" id="orb"><canvas id="core" aria-hidden="true"></canvas>
+      <svg id="orbits" viewBox="0 0 600 600" aria-hidden="true"></svg>
+      <div class="verdict"><p>Security status</p><strong id="state">&mdash;</strong><ul id="reasons"></ul></div>
+    </div>
+    <dl class="figures" id="figures"></dl>
+  </section>
+  <section class="instrument east" id="vulns" aria-labelledby="vulns-h">
+    <h2 id="vulns-h"><svg class="icon"><use href="#i-bug"/></svg>Vulnerabilities<small>Known flaws</small></h2>
+    <div class="body" id="vulns-body"></div>
+  </section>
+  <section class="instrument" id="access" aria-labelledby="access-h">
+    <h2 id="access-h"><svg class="icon"><use href="#i-key"/></svg>Failed logins<small>24 &times; 1 h</small></h2>
+    <div class="body" id="access-body"></div>
+  </section>
+  <section class="instrument east" id="trend" aria-labelledby="trend-h">
+    <h2 id="trend-h"><svg class="icon"><use href="#i-trend"/></svg>Alert trend
+      <span class="switch" role="group" aria-label="Trend controls">
+        <button type="button" data-span="24h" aria-pressed="true">24 h</button><button type="button" data-span="7d" aria-pressed="false">7 d</button><button type="button" data-view="table" aria-pressed="false">Table</button></span></h2>
+    <div class="body" id="trend-body"></div>
+  </section>
+</main>
+<section class="instrument" id="feed" aria-labelledby="feed-h">
+  <h2 id="feed-h"><svg class="icon"><use href="#i-feed"/></svg>Live alerts<small id="feed-note"></small>
+    <span class="switch" role="group" aria-label="Lowest level shown">
+      <button type="button" data-floor="high" aria-pressed="false">High +</button><button type="button" data-floor="medium" aria-pressed="false">Medium +</button><button type="button" data-floor="low" aria-pressed="true">Low +</button><button type="button" data-floor="informational" aria-pressed="false">All</button></span></h2>
+  <div class="scroll" tabindex="0" aria-label="Alert list"><table><thead><tr><th>Time</th><th>Level</th><th>Machine</th><th>Alert</th><th>Technique</th></tr></thead><tbody id="feed-body"></tbody></table></div>
+</section>
+<div id="tip" role="tooltip" hidden></div>
+<script src="demo.js"></script>
+<script src="sphere.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
